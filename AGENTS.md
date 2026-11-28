@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Phone login maps each phone to a synthetic `<digits>@phone.labbini.app` email (src/lib/phone.ts) because the auth service requires an email.
+- Roles live in `user_roles`, assigned by the signup trigger; RLS + `has_role` guard all admin writes, not the UI.
+- Shared data queries live in src/lib/queries.ts so loaders and components share cache keys.
